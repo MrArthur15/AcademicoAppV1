@@ -44,10 +44,10 @@
             txtDataNascimento = new ReaLTaiizor.Controls.MaterialMaskedTextBox();
             txtMatricula = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             tabPageConsulta = new TabPage();
+            listViewsConsulta = new ListView();
             btnNovo = new ReaLTaiizor.Controls.MaterialButton();
             btnEditar = new ReaLTaiizor.Controls.MaterialButton();
             btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
-            listViewsConsulta = new ListView();
             TabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
             tabPageConsulta.SuspendLayout();
@@ -408,6 +408,18 @@
             tabPageConsulta.UseVisualStyleBackColor = true;
             tabPageConsulta.Enter += tabPageConsulta_Enter;
             // 
+            // listViewsConsulta
+            // 
+            listViewsConsulta.Dock = DockStyle.Top;
+            listViewsConsulta.FullRowSelect = true;
+            listViewsConsulta.Location = new Point(3, 3);
+            listViewsConsulta.Name = "listViewsConsulta";
+            listViewsConsulta.Size = new Size(780, 316);
+            listViewsConsulta.TabIndex = 4;
+            listViewsConsulta.UseCompatibleStateImageBehavior = false;
+            listViewsConsulta.View = View.Details;
+            listViewsConsulta.MouseDoubleClick += listViewsConsulta_MouseDoubleClick;
+            // 
             // btnNovo
             // 
             btnNovo.AutoSizeMode = AutoSizeMode.GrowAndShrink;
@@ -448,6 +460,7 @@
             btnEditar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnEditar.UseAccentColor = false;
             btnEditar.UseVisualStyleBackColor = true;
+            btnEditar.Click += btnEditar_Click;
             // 
             // btnExcluir
             // 
@@ -468,17 +481,7 @@
             btnExcluir.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnExcluir.UseAccentColor = false;
             btnExcluir.UseVisualStyleBackColor = true;
-            // 
-            // listViewsConsulta
-            // 
-            listViewsConsulta.Dock = DockStyle.Top;
-            listViewsConsulta.FullRowSelect = true;
-            listViewsConsulta.Location = new Point(3, 3);
-            listViewsConsulta.Name = "listViewsConsulta";
-            listViewsConsulta.Size = new Size(780, 316);
-            listViewsConsulta.TabIndex = 4;
-            listViewsConsulta.UseCompatibleStateImageBehavior = false;
-            listViewsConsulta.View = View.Details;
+            btnExcluir.Click += btnExcluir_Click;
             // 
             // FormAluno
             // 

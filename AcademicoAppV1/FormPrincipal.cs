@@ -14,7 +14,7 @@ namespace AcademicoAppV1
         {
             InitializeComponent();
 
-          
+
         }
 
         private void alunosToolStripMenuItem_Click(object sender, EventArgs e)
@@ -22,6 +22,14 @@ namespace AcademicoAppV1
             FormAluno formAluno = new FormAluno();
             formAluno.MdiParent = this;
             formAluno.Show();
+        }
+
+        private void FormPrincipal_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if(e.CloseReason == CloseReason.ApplicationExitCall)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

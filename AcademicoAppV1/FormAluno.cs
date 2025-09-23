@@ -119,16 +119,59 @@ namespace AcademicoAppV1
             listViewsConsulta.Columns.Add("Estado");
             listViewsConsulta.Columns.Add("Senha");
             var fileLines = File.ReadAllLines(alunosFileName);
-            
+
 
             foreach (var line in fileLines)
             {
                 var campos = line.Split(";");
                 listViewsConsulta.Items.Add(new ListViewItem(campos));
-                
+
             }
             listViewsConsulta.AutoResizeColumns(ColumnHeaderAutoResizeStyle.HeaderSize);
             Cursor.Current = Cursors.Default;
+        }
+
+        private void Editar()
+        {
+            if (listViewsConsulta.SelectedIndices.Count > 0)
+            {
+                isEditMod = true;
+                indexSelecionado = listViewsConsulta.SelectedItems[0].Index;
+                var item = listViewsConsulta.SelectedItems[0];
+                txtMatricula.Text = item.SubItems[0].Text;
+                txtDataNascimento.Text = item.SubItems[1].Text;
+                txtNome.Text = item.SubItems[2].Text;
+                txtEndereco.Text = item.SubItems[3].Text;
+                txtBairro.Text = item.SubItems[4].Text;
+                txtCidade.Text = item.SubItems[5].Text;
+                cboEstado.Text = item.SubItems[6].Text;
+                txtSenha.Text = item.SubItems[7].Text;
+                TabControlCadastro.SelectedIndex = 0;
+                txtMatricula.Focus();
+            }
+            else
+            {
+                MessageBox.Show("Selecione algum refistro!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Deletar()
+        {
+            if(listViewsConsulta.SelectedItems.Count > 0)
+            {
+                if(MessageBox.Show("Deseja realmente deletar?", "Pergunta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    indexSelecionado = listViewsConsulta.SelectedItems[0].Index;
+                    var fileLines = File.ReadAllLines(alunosFileName).ToList();
+                    fileLines.RemoveAt(indexSelecionado);
+                    File.WriteAllLines(alunosFileName, fileLines);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Selecione algum refistro!", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            
         }
         #endregion
 
@@ -163,7 +206,23 @@ namespace AcademicoAppV1
         {
             CarregaListView();
         }
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Editar();
+        }
+
+        private void listViewsConsulta_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            Editar();
+        }
+
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            Deletar();
+            CarregaListView();
+        }
         #endregion
+
 
 
 
