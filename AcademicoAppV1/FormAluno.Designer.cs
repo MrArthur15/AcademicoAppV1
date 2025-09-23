@@ -41,13 +41,13 @@
             txtBairro = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtEndereco = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             txtNome = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
-            materialMaskedTextBox1 = new ReaLTaiizor.Controls.MaterialMaskedTextBox();
+            txtDataNascimento = new ReaLTaiizor.Controls.MaterialMaskedTextBox();
             txtMatricula = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
             tabPageConsulta = new TabPage();
             btnNovo = new ReaLTaiizor.Controls.MaterialButton();
             btnEditar = new ReaLTaiizor.Controls.MaterialButton();
             btnExcluir = new ReaLTaiizor.Controls.MaterialButton();
-            listViewsConsulta = new ReaLTaiizor.Controls.MaterialListView();
+            listViewsConsulta = new ListView();
             TabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
             tabPageConsulta.SuspendLayout();
@@ -86,7 +86,7 @@
             tabPageCadastro.Controls.Add(txtBairro);
             tabPageCadastro.Controls.Add(txtEndereco);
             tabPageCadastro.Controls.Add(txtNome);
-            tabPageCadastro.Controls.Add(materialMaskedTextBox1);
+            tabPageCadastro.Controls.Add(txtDataNascimento);
             tabPageCadastro.Controls.Add(txtMatricula);
             tabPageCadastro.ImageKey = "form.png";
             tabPageCadastro.Location = new Point(4, 31);
@@ -137,6 +137,7 @@
             btnSalvar.Type = ReaLTaiizor.Controls.MaterialButton.MaterialButtonType.Contained;
             btnSalvar.UseAccentColor = false;
             btnSalvar.UseVisualStyleBackColor = true;
+            btnSalvar.Click += btnSalvar_Click;
             // 
             // cboEstado
             // 
@@ -317,48 +318,48 @@
             txtNome.TrailingIcon = null;
             txtNome.UseSystemPasswordChar = false;
             // 
-            // materialMaskedTextBox1
+            // txtDataNascimento
             // 
-            materialMaskedTextBox1.AllowPromptAsInput = true;
-            materialMaskedTextBox1.AnimateReadOnly = false;
-            materialMaskedTextBox1.AsciiOnly = false;
-            materialMaskedTextBox1.BackgroundImageLayout = ImageLayout.None;
-            materialMaskedTextBox1.BeepOnError = false;
-            materialMaskedTextBox1.CutCopyMaskFormat = MaskFormat.IncludeLiterals;
-            materialMaskedTextBox1.Depth = 0;
-            materialMaskedTextBox1.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
-            materialMaskedTextBox1.HidePromptOnLeave = false;
-            materialMaskedTextBox1.HideSelection = true;
-            materialMaskedTextBox1.Hint = "Data Nacimento";
-            materialMaskedTextBox1.InsertKeyMode = InsertKeyMode.Default;
-            materialMaskedTextBox1.LeadingIcon = null;
-            materialMaskedTextBox1.Location = new Point(533, 3);
-            materialMaskedTextBox1.Mask = "99/99/9999";
-            materialMaskedTextBox1.MaxLength = 32767;
-            materialMaskedTextBox1.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
-            materialMaskedTextBox1.Name = "materialMaskedTextBox1";
-            materialMaskedTextBox1.PasswordChar = '\0';
-            materialMaskedTextBox1.PrefixSuffixText = null;
-            materialMaskedTextBox1.PromptChar = '_';
-            materialMaskedTextBox1.ReadOnly = false;
-            materialMaskedTextBox1.RejectInputOnFirstFailure = false;
-            materialMaskedTextBox1.ResetOnPrompt = true;
-            materialMaskedTextBox1.ResetOnSpace = true;
-            materialMaskedTextBox1.RightToLeft = RightToLeft.No;
-            materialMaskedTextBox1.SelectedText = "";
-            materialMaskedTextBox1.SelectionLength = 0;
-            materialMaskedTextBox1.SelectionStart = 0;
-            materialMaskedTextBox1.ShortcutsEnabled = true;
-            materialMaskedTextBox1.Size = new Size(250, 48);
-            materialMaskedTextBox1.SkipLiterals = true;
-            materialMaskedTextBox1.TabIndex = 1;
-            materialMaskedTextBox1.TabStop = false;
-            materialMaskedTextBox1.Text = "  /  /";
-            materialMaskedTextBox1.TextAlign = HorizontalAlignment.Left;
-            materialMaskedTextBox1.TextMaskFormat = MaskFormat.IncludeLiterals;
-            materialMaskedTextBox1.TrailingIcon = null;
-            materialMaskedTextBox1.UseSystemPasswordChar = false;
-            materialMaskedTextBox1.ValidatingType = null;
+            txtDataNascimento.AllowPromptAsInput = true;
+            txtDataNascimento.AnimateReadOnly = false;
+            txtDataNascimento.AsciiOnly = false;
+            txtDataNascimento.BackgroundImageLayout = ImageLayout.None;
+            txtDataNascimento.BeepOnError = false;
+            txtDataNascimento.CutCopyMaskFormat = MaskFormat.IncludeLiterals;
+            txtDataNascimento.Depth = 0;
+            txtDataNascimento.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Pixel);
+            txtDataNascimento.HidePromptOnLeave = false;
+            txtDataNascimento.HideSelection = true;
+            txtDataNascimento.Hint = "Data Nascimento";
+            txtDataNascimento.InsertKeyMode = InsertKeyMode.Default;
+            txtDataNascimento.LeadingIcon = null;
+            txtDataNascimento.Location = new Point(533, 3);
+            txtDataNascimento.Mask = "99/99/9999";
+            txtDataNascimento.MaxLength = 32767;
+            txtDataNascimento.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
+            txtDataNascimento.Name = "txtDataNascimento";
+            txtDataNascimento.PasswordChar = '\0';
+            txtDataNascimento.PrefixSuffixText = null;
+            txtDataNascimento.PromptChar = '_';
+            txtDataNascimento.ReadOnly = false;
+            txtDataNascimento.RejectInputOnFirstFailure = false;
+            txtDataNascimento.ResetOnPrompt = true;
+            txtDataNascimento.ResetOnSpace = true;
+            txtDataNascimento.RightToLeft = RightToLeft.No;
+            txtDataNascimento.SelectedText = "";
+            txtDataNascimento.SelectionLength = 0;
+            txtDataNascimento.SelectionStart = 0;
+            txtDataNascimento.ShortcutsEnabled = true;
+            txtDataNascimento.Size = new Size(250, 48);
+            txtDataNascimento.SkipLiterals = true;
+            txtDataNascimento.TabIndex = 1;
+            txtDataNascimento.TabStop = false;
+            txtDataNascimento.Text = "  /  /";
+            txtDataNascimento.TextAlign = HorizontalAlignment.Left;
+            txtDataNascimento.TextMaskFormat = MaskFormat.IncludeLiterals;
+            txtDataNascimento.TrailingIcon = null;
+            txtDataNascimento.UseSystemPasswordChar = false;
+            txtDataNascimento.ValidatingType = null;
             // 
             // txtMatricula
             // 
@@ -393,10 +394,10 @@
             // 
             // tabPageConsulta
             // 
+            tabPageConsulta.Controls.Add(listViewsConsulta);
             tabPageConsulta.Controls.Add(btnNovo);
             tabPageConsulta.Controls.Add(btnEditar);
             tabPageConsulta.Controls.Add(btnExcluir);
-            tabPageConsulta.Controls.Add(listViewsConsulta);
             tabPageConsulta.ImageKey = "search.png";
             tabPageConsulta.Location = new Point(4, 31);
             tabPageConsulta.Name = "tabPageConsulta";
@@ -405,6 +406,7 @@
             tabPageConsulta.TabIndex = 1;
             tabPageConsulta.Text = "Consulta";
             tabPageConsulta.UseVisualStyleBackColor = true;
+            tabPageConsulta.Enter += tabPageConsulta_Enter;
             // 
             // btnNovo
             // 
@@ -469,20 +471,12 @@
             // 
             // listViewsConsulta
             // 
-            listViewsConsulta.AutoSizeTable = false;
-            listViewsConsulta.BackColor = Color.FromArgb(255, 255, 255);
-            listViewsConsulta.BorderStyle = BorderStyle.None;
-            listViewsConsulta.Depth = 0;
             listViewsConsulta.Dock = DockStyle.Top;
             listViewsConsulta.FullRowSelect = true;
             listViewsConsulta.Location = new Point(3, 3);
-            listViewsConsulta.MinimumSize = new Size(200, 100);
-            listViewsConsulta.MouseLocation = new Point(-1, -1);
-            listViewsConsulta.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.OUT;
             listViewsConsulta.Name = "listViewsConsulta";
-            listViewsConsulta.OwnerDraw = true;
-            listViewsConsulta.Size = new Size(780, 330);
-            listViewsConsulta.TabIndex = 0;
+            listViewsConsulta.Size = new Size(780, 316);
+            listViewsConsulta.TabIndex = 4;
             listViewsConsulta.UseCompatibleStateImageBehavior = false;
             listViewsConsulta.View = View.Details;
             // 
@@ -511,7 +505,7 @@
         private ReaLTaiizor.Controls.MaterialTabControl TabControlCadastro;
         private TabPage tabPageCadastro;
         private TabPage tabPageConsulta;
-        private ReaLTaiizor.Controls.MaterialMaskedTextBox materialMaskedTextBox1;
+        private ReaLTaiizor.Controls.MaterialMaskedTextBox txtDataNascimento;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtMatricula;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtCidade;
         private ReaLTaiizor.Controls.MaterialTextBoxEdit txtBairro;
@@ -524,6 +518,6 @@
         private ReaLTaiizor.Controls.MaterialButton btnNovo;
         private ReaLTaiizor.Controls.MaterialButton btnEditar;
         private ReaLTaiizor.Controls.MaterialButton btnExcluir;
-        private ReaLTaiizor.Controls.MaterialListView listViewsConsulta;
+        private ListView listViewsConsulta;
     }
 }
