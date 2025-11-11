@@ -1,6 +1,8 @@
 ﻿using ReaLTaiizor.Controls;
 using ReaLTaiizor.Forms;
 
+//ImagenList esta na pasta imagens
+
 namespace AcademicoAppV1
 {
     public partial class FormAluno : MaterialForm
